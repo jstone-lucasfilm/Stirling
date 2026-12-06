@@ -96,7 +96,7 @@
   </contrast>
   <remap name="mtlxremap1" type="float" xpos="-13.5246" ypos="-9.66785">
     <input name="in" type="float" nodename="mtlxextract1" />
-    <input name="inhigh" type="float" value="8" />
+    <input name="inhigh" type="float" value="6.8343" />
   </remap>
   <extract name="mtlxextract1" type="float" nodedef="ND_extract_vector3" xpos="-16.2313" ypos="-9.66785">
     <input name="in" type="vector3" nodename="mtlxposition1" />

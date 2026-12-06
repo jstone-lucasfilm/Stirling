@@ -70,7 +70,7 @@
     <input name="in" type="color4" nodename="mtlximage1" />
   </separate4>
   <image name="mtlximage1" type="color4" xpos="-0.291781" ypos="0.105344">
-    <input name="file" type="filename" value="../../textures/tex_renderman/materialx-logo.tex" colorspace="lin_rec709" />
+    <input name="file" type="filename" value="../../textures/tex_renderman/materialx-logo.tex" colorspace="acescg" />
   </image>
   <surfacematerial name="Logo_MaterialX_MaterialX" type="material">
     <input name="surfaceshader" type="surfaceshader" nodename="mtlxsurface1" />

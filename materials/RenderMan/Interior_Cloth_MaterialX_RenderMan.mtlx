@@ -39,7 +39,7 @@
     <input name="saturation" type="float" value="4" />
   </colorcorrect>
   <tiledimage name="mtlxtiledimage2" type="color3" xpos="-5.38103" ypos="1.48569">
-    <input name="file" type="filename" value="../../textures/tex_renderman/poly_wool_herringbone_diff_1k.tex" colorspace="lin_rec709" />
+    <input name="file" type="filename" value="../../textures/tex_renderman/poly_wool_herringbone_diff_1k.tex" colorspace="acescg" />
     <input name="uvtiling" type="vector2" value="5, 5" />
   </tiledimage>
   <surfacematerial name="Interior_Cloth_MaterialX" type="material">

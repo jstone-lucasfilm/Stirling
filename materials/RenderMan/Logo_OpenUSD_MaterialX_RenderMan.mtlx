@@ -76,7 +76,7 @@
     <input name="in" type="color4" nodename="mtlximage1" />
   </separate4>
   <image name="mtlximage1" type="color4" xpos="-0.291781" ypos="0.105344">
-    <input name="file" type="filename" value="../../textures/tex_renderman/openusd-logo.tex" colorspace="lin_rec709" />
+    <input name="file" type="filename" value="../../textures/tex_renderman/openusd-logo.tex" colorspace="acescg" />
     <input name="texcoord" type="vector2" nodename="mtlxplace2d1" />
   </image>
   <surfacematerial name="Logo_OpenUSD_MaterialX" type="material">

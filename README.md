@@ -11,7 +11,7 @@ Stirling is an official Pixar asset derived from the Finn McMissile character in
 </div>
 
 <br><br>
-Stirling comes in two openUSD variants, which share the same materials and represent the same colors:
+Stirling comes in three openUSD variants, which share the same materials and represent the same colors:
 
 Real Time: 
 - Polys - High res mesh
@@ -30,7 +30,7 @@ Offline:
 RenderMan:
 - SubD - Low res mesh
 - TEX Mipmap textures (RenderMan format)
-- Linear Rec.709 color space
+- Linear Rec.709 color space, with ACEScg-encoded color and light textures
 - 4K max resolution
 - Production rendering
 
@@ -43,9 +43,9 @@ Stirling running in Houdini 22 and RenderMan 28:
 Stirling is authored in the Linear Rec.709 color space, and each color in its materials and light textures is tagged directly with its color space:
 
 - Color constants are tagged `lin_rec709`, apart from eight saturated colors that keep their original ACEScg values and are tagged `acescg`.
-- Color textures are tagged `lin_rec709` in the Offline variant, and `srgb_texture` in the Real Time variant.
-- Light textures are tagged `lin_rec709` in both variants.
-- Non-color data, such as normal, roughness, and displacement textures, is left untagged, apart from single-channel data read through a `color3` node, which is tagged `none` in the Offline variant and `srgb_texture` in the Real Time variant, where it is stored sRGB-encoded for 8-bit precision.
+- Color textures are tagged `lin_rec709` in the Offline variant, `srgb_texture` in the Real Time variant, and `acescg` in the RenderMan variant, whose textures are stored in the ACEScg rendering space of RenderMan.
+- Light textures are tagged `lin_rec709` in the Offline and Real Time variants, and `acescg` in the RenderMan variant.
+- Non-color data, such as normal, roughness, and displacement textures, is left untagged, apart from single-channel data read through a `color3` node, which is tagged `none` in the Offline and RenderMan variants and `srgb_texture` in the Real Time variant, where it is stored sRGB-encoded for 8-bit precision.
 
 The materials declare no document-level color space, and the USD layers do not apply `ColorSpaceAPI`, for the following reasons:
 
@@ -54,7 +54,7 @@ The materials declare no document-level color space, and the USD layers do not a
 - Direct tags state the color space only where it applies, and survive referencing.
 
 ## Rendering
-The dome light is oriented according to the UsdLux specification, which follows the OpenEXR convention for latitude-longitude maps, with the top of the map at +Y and its center facing +Z.  It is rotated -90 degrees about the Y axis, which most closely reproduces the lighting of the reference renders in renderers that follow this convention.
+The dome light is oriented according to the UsdLux specification, which follows the OpenEXR convention for latitude-longitude maps, with the top of the map at +Y and its center facing +Z.  It carries no additional rotation, so renderers that follow this convention light the asset identically.
 
 To match the tone mapping of the reference renders, view renders of the asset through the `ACES 1.0 - SDR Video` view of the `sRGB - Display`, as defined in the OCIO configuration bundled with Houdini 22.
 

@@ -34,7 +34,7 @@
     <input name="normal" type="vector3" nodename="mtlxnormalmap1" />
   </oren_nayar_diffuse_bsdf>
   <image name="mtlximage1" type="color3" xpos="-5.15553" ypos="0.27113">
-    <input name="file" type="filename" value="../../textures/tex_renderman/stirling_Seats_Color.tex" colorspace="lin_rec709" />
+    <input name="file" type="filename" value="../../textures/tex_renderman/stirling_Seats_Color.tex" colorspace="acescg" />
   </image>
   <surfacematerial name="Seats_MaterialX" type="material">
     <input name="surfaceshader" type="surfaceshader" nodename="mtlxsurface1" />
